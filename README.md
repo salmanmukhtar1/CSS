@@ -1,20 +1,21 @@
-# CSS3 Styling & Layouts
+CSS3 Styling & Layouts
 
-A structured 8-module collection covering core CSS3 styling, selectors, typography, the box model, positioning, and responsive page layouts.
+A structured 8-module collection covering CSS3 fundamentals, styling, typography, the box model, borders, layouts, and responsive design.
 
-## Curriculum & Modules
+Curriculum & Modules
 
-| Module | Topic | Key Concepts Covered |
-| :--- | :--- | :--- |
-| `ch1_intro/` | **Introduction** | Inline, internal, and external stylesheets (`<link>`) and basic CSS syntax |
-| `ch2_selectors/` | **Selectors** | Element, class (`.`), ID (`#`), attribute, and pseudo-class selectors |
-| `ch3_colors_backgrounds/` | **Colors & Backgrounds** | HEX, RGB, HSL color models, background colors, and background images |
-| `ch4_text_fonts/` | **Typography & Text** | Font families, sizes, weights, line height, alignment, and text decoration |
-| `ch5_box_model/` | **The Box Model** | Content, `padding`, `border`, `margin`, and `box-sizing: border-box` |
-| `ch6_display_positioning/` | **Display & Positioning** | `block`, `inline`, `inline-block`, `relative`, `absolute`, `fixed`, and `z-index` |
-| `ch7_flexbox/` | **Flexbox** | One-dimensional responsive layouts with `display: flex`, alignment, and wrapping |
-| `ch8_css_layouts/` | **CSS Layouts & Grid** | Multi-column page structures, CSS Grid, and responsive design patterns |
+Module	Topic	Key Concepts
+ch1_intro/	Introduction	CSS syntax, inline, internal, and external stylesheets
+ch2_colors/	Colors	Color names, HEX, RGB, and HSL
+ch3_backgrounds/	Backgrounds	Background colors, images, positioning, and sizing
+ch4_border_outline/	Borders & Outlines	Border styles, widths, colors, radius, and outlines
+ch5_margin_padding/	Spacing	Margin, padding, and spacing concepts
+ch6_text_formatting/	Text Formatting	Text alignment, decoration, transformation, and spacing
+ch7_css_fonts/	CSS Fonts	Font families, sizes, weights, and typography
+ch8_css_layouts/	CSS Layouts	Layout techniques, Flexbox, Grid, and responsive design
 
-## How to View
+How to View
 
-1. Open any module folder and open the `.html` file in your browser (or launch via VS Code **Live Server**).
+1. Open a module folder.
+2. Open its HTML file in your browser.
+3. Alternatively, use VS Code Live Server to run the examples.
