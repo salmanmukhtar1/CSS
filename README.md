@@ -1,20 +1,24 @@
 # CSS3 Styling & Layouts
 
-A structured 8-module collection covering core CSS3 styling, selectors, typography, the box model, positioning, and responsive page layouts.
+A structured collection of eight practical modules covering CSS fundamentals, selectors, color, typography, the box model, positioning, Flexbox, and page layouts.
 
-## Curriculum & Modules
+## Curriculum
 
-| Module | Topic | Key Concepts Covered |
-| :--- | :--- | :--- |
-| `ch1_intro/` | **Introduction** | Inline, internal, and external stylesheets (`<link>`) and basic CSS syntax |
-| `ch2_selectors/` | **Selectors** | Element, class (`.`), ID (`#`), attribute, and pseudo-class selectors |
-| `ch3_colors_backgrounds/` | **Colors & Backgrounds** | HEX, RGB, HSL color models, background colors, and background images |
-| `ch4_text_fonts/` | **Typography & Text** | Font families, sizes, weights, line height, alignment, and text decoration |
-| `ch5_box_model/` | **The Box Model** | Content, `padding`, `border`, `margin`, and `box-sizing: border-box` |
-| `ch6_display_positioning/` | **Display & Positioning** | `block`, `inline`, `inline-block`, `relative`, `absolute`, `fixed`, and `z-index` |
-| `ch7_flexbox/` | **Flexbox** | One-dimensional responsive layouts with `display: flex`, alignment, and wrapping |
-| `ch8_css_layouts/` | **CSS Layouts & Grid** | Multi-column page structures, CSS Grid, and responsive design patterns |
+| Module | Topic | Concepts |
+|---|---|---|
+| `ch1_intro/` | Introduction | Inline, internal, and external stylesheets; CSS syntax |
+| `ch2_selectors/` | Selectors | Element, class, ID, attribute, and pseudo-class selectors |
+| `ch3_colors_backgrounds/` | Colors & backgrounds | HEX, RGB, HSL, background colors and images |
+| `ch4_text_fonts/` | Typography & text | Font families, sizing, weights, line height, alignment |
+| `ch5_box_model/` | The box model | Content, padding, border, margin, `box-sizing` |
+| `ch6_display_positioning/` | Display & positioning | Display modes, positioning, and `z-index` |
+| `ch7_flexbox/` | Flexbox | Flexible layouts, alignment, and wrapping |
+| `ch8_css_layouts/` | CSS layouts & Grid | Page structures, CSS Grid, and responsive patterns |
 
-## How to View
+## Viewing the Examples
 
-1. Open any module folder and open the `.html` file in your browser (or launch via VS Code **Live Server**).
+1. Open a module folder.
+2. Open an `.html` file in your browser, or use VS Code **Live Server**.
+3. Inspect the linked stylesheets and experiment with the rules to see how each concept changes the page.
+
+The modules build from foundational styling rules toward modern layout techniques.
