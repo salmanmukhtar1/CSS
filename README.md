@@ -1,24 +1,20 @@
-# CSS3 Styling & Layouts
+# CSS3
 
-A structured collection of eight practical modules covering CSS fundamentals, selectors, color, typography, the box model, positioning, Flexbox, and page layouts.
+This is my CSS practice repository, organised into eight chapters. It starts with basic styles and selectors, then moves into layout.
 
-## Curriculum
+The chapters cover:
 
-| Module | Topic | Concepts |
-|---|---|---|
-| `ch1_intro/` | Introduction | Inline, internal, and external stylesheets; CSS syntax |
-| `ch2_selectors/` | Selectors | Element, class, ID, attribute, and pseudo-class selectors |
-| `ch3_colors_backgrounds/` | Colors & backgrounds | HEX, RGB, HSL, background colors and images |
-| `ch4_text_fonts/` | Typography & text | Font families, sizing, weights, line height, alignment |
-| `ch5_box_model/` | The box model | Content, padding, border, margin, `box-sizing` |
-| `ch6_display_positioning/` | Display & positioning | Display modes, positioning, and `z-index` |
-| `ch7_flexbox/` | Flexbox | Flexible layouts, alignment, and wrapping |
-| `ch8_css_layouts/` | CSS layouts & Grid | Page structures, CSS Grid, and responsive patterns |
+- Getting started with CSS and using stylesheets
+- Selectors
+- Colors and backgrounds
+- Text and fonts
+- The box model
+- Display and positioning
+- Flexbox
+- CSS layouts and Grid
 
-## Viewing the Examples
+The folders are named `ch1_intro/` through `ch8_css_layouts/`, so you can follow them in order.
 
-1. Open a module folder.
-2. Open an `.html` file in your browser, or use VS Code **Live Server**.
-3. Inspect the linked stylesheets and experiment with the rules to see how each concept changes the page.
+## Trying the examples
 
-The modules build from foundational styling rules toward modern layout techniques.
+Open an HTML file from a chapter folder in your browser. If you're working on the files, you can use VS Code Live Server to refresh the page as you edit the CSS.
