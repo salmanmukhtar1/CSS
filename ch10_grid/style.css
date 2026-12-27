@@ -1,0 +1,67 @@
+.page > div,
+.gallery > div,
+.cards > article {
+    background-color: seashell;
+    border: 2px solid coral;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+/* 1. page layout, phone first */
+.page {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "top"
+        "menu"
+        "content"
+        "bottom";
+}
+
+.top { grid-area: top; }
+.menu { grid-area: menu; }
+.content { grid-area: content; min-height: 120px; }
+.bottom { grid-area: bottom; }
+
+@media (min-width: 600px) {
+    .page {
+        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-areas:
+            "top    top"
+            "menu   content"
+            "bottom bottom";
+    }
+}
+
+/* 2. gallery */
+.gallery {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+    grid-auto-rows: 80px;
+    grid-auto-flow: dense; /* fill the holes with later items */
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+/* 3. subgrid */
+.cards {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+}
+
+.cards > article {
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+}
+
+.cards h3,
+.cards p {
+    margin: 0;
+}

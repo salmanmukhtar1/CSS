@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Transitions and Animations</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Advanced Transitions and Animations</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>The difference between a transition and an animation</li>
+            <li>Which properties are cheap to animate</li>
+            <li>Timing, <code>@starting-style</code> and motion design rules</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A <strong>transition</strong> moves from one state to another when something changes, like hover. An <strong>animation</strong> uses <code>@keyframes</code>. It can start alone, have many steps and repeat.</p>
+
+        <h2>How it works</h2>
+        <p>To draw a frame the browser does up to three steps: <strong>layout</strong> (sizes and positions), <strong>paint</strong> (colors) and <strong>composite</strong> (put the layers together).</p>
+        <ul>
+            <li><code>width</code>, <code>height</code>, <code>top</code>, <code>margin</code>: layout + paint + composite. Slow.</li>
+            <li><code>background-color</code>, <code>box-shadow</code>: paint + composite.</li>
+            <li><code>transform</code>, <code>opacity</code>: composite only. Fast.</li>
+        </ul>
+        <p>At 60 frames per second the browser has only 16.7 ms for each frame.</p>
+
+        <h2>Why it matters</h2>
+        <p>Good motion explains what happened: where the menu came from, what was deleted. Bad motion makes people wait.</p>
+
+        <h2>Example 1: transition</h2>
+        <div class="demo">
+            <button type="button" class="lift">Hover over me</button>
+        </div>
+        <pre tabindex="0"><code>.lift { transition: transform 200ms ease-out; }
+.lift:hover { transform: translateY(-4px); }</code></pre>
+
+        <h2>Example 2: keyframes, delay and stagger</h2>
+        <div class="demo">
+            <ul class="list">
+                <li style="--i: 0;">Salman</li>
+                <li style="--i: 1;">Ahmed</li>
+                <li style="--i: 2;">Ali</li>
+            </ul>
+            <button type="button" id="again">Play again</button>
+        </div>
+        <pre tabindex="0"><code>.list li {
+    animation: slide-in 400ms ease-out both;
+    animation-delay: calc(var(--i) * 100ms);
+}</code></pre>
+        <p><code>both</code> uses the first keyframe during the delay and keeps the last one after the end.</p>
+
+        <h2>Example 3: from display none</h2>
+        <p>Normally <code>display: none</code> cannot be animated. With <code>@starting-style</code> and <code>allow-discrete</code> it can.</p>
+        <div class="demo">
+            <button type="button" popovertarget="box">Show message</button>
+            <div id="box" popover class="message">Hello!</div>
+        </div>
+        <pre tabindex="0"><code>.message { opacity: 0; transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete; }
+.message:popover-open { opacity: 1; }
+@starting-style {
+    .message:popover-open { opacity: 0; }
+}</code></pre>
+
+        <h2>Motion design rules</h2>
+        <ol>
+            <li><strong>Duration:</strong> 100 to 200 ms for small things, 200 to 400 ms for big things.</li>
+            <li><strong>Easing:</strong> <code>ease-out</code> when something enters, <code>ease-in</code> when it leaves. <code>linear</code> only for things like a spinner.</li>
+            <li><strong>Purpose:</strong> if you cannot say why it moves, remove it.</li>
+            <li><strong>Respect the user:</strong> use <code>prefers-reduced-motion</code>.</li>
+        </ol>
+        <pre tabindex="0"><code>cubic-bezier(0.34, 1.56, 0.64, 1)   /* goes a little too far and comes back */
+steps(4)                            /* jumps, like a clock */</code></pre>
+        <p><strong>Expected result:</strong> the first button moves up a little on hover and comes back softly. The names enter one after another. The message fades in and also fades out.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li><code>transition: all</code>. It animates things you did not plan, and it is slower.</li>
+            <li>Animating <code>height</code> to open a panel. Animate <code>grid-template-rows: 0fr</code> to <code>1fr</code>, or use <code>transform</code>.</li>
+            <li><code>will-change</code> on every element. Each layer uses memory. Use it only for a real problem.</li>
+            <li>Putting the <code>transition</code> only on <code>:hover</code>. It is smooth going in and jumps going out.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Open the <strong>Animations</strong> panel in DevTools (More tools). You can slow everything to 10% and look at each step.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Build a spinner with a <code>border</code> and one <code>@keyframes</code> rule.</li>
+            <li>Change the easing of Example 2 to the <code>cubic-bezier</code> above.</li>
+            <li>Turn on "Emulate prefers-reduced-motion" in the Rendering panel and test this page.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can choose between a transition and an animation</label></li>
+            <li><label><input type="checkbox"> I animate <code>transform</code> and <code>opacity</code> first</label></li>
+            <li><label><input type="checkbox"> I support reduced motion</label></li>
+        </ul>
+    </main>
+
+    <script>
+        document.querySelector("#again").addEventListener("click", () => {
+            document.querySelectorAll(".list li").forEach((item) => {
+                item.getAnimations().forEach((animation) => {
+                    animation.cancel();
+                    animation.play();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

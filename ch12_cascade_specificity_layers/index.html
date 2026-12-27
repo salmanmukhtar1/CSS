@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the Cascade, Specificity and Layers</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about the Cascade, Specificity and Layers</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>How the browser decides which rule wins</li>
+            <li>How to count specificity</li>
+            <li>How <code>@layer</code> ends the fight with <code>!important</code></li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>Many rules can match the same element. The <strong>cascade</strong> is the system that chooses one winner for every property.</p>
+
+        <h2>How it works</h2>
+        <p>The browser asks these questions in order, and stops at the first difference:</p>
+        <ol>
+            <li><strong>Origin and importance</strong>: <code>!important</code> beats normal. Your CSS beats the browser default.</li>
+            <li><strong>Inline style</strong>: <code>style=""</code> beats your stylesheet rules.</li>
+            <li><strong>Layer</strong>: a later layer beats an earlier layer. CSS outside any layer beats all layers.</li>
+            <li><strong>Specificity</strong>: the stronger selector wins.</li>
+            <li><strong>Scope</strong>: with <code>@scope</code>, the closer root wins.</li>
+            <li><strong>Order</strong>: the last rule wins.</li>
+        </ol>
+
+        <h2>Counting specificity</h2>
+        <p>Count three numbers: (ids, classes, elements).</p>
+        <table border="1">
+            <caption>Specificity of some selectors</caption>
+            <tr><th scope="col">Selector</th><th scope="col">Value</th></tr>
+            <tr><td>p</td><td>0, 0, 1</td></tr>
+            <tr><td>.card p</td><td>0, 1, 1</td></tr>
+            <tr><td>.card:hover [disabled]</td><td>0, 3, 0</td></tr>
+            <tr><td>#menu .link</td><td>1, 1, 0</td></tr>
+            <tr><td>:where(#menu) .link</td><td>0, 1, 0</td></tr>
+            <tr><td>:is(#menu, p) a</td><td>1, 0, 1</td></tr>
+        </table>
+        <p>Compare from left to right. One id beats a hundred classes. <code>:where()</code> always counts as zero, and <code>:is()</code> takes its strongest part.</p>
+
+        <h2>Why it matters</h2>
+        <p>"Why does my CSS not work?" is the most common CSS question. The answer is almost always the cascade.</p>
+
+        <h2>Example 1: which color?</h2>
+        <div class="demo">
+            <p class="message" id="note">What color am I?</p>
+        </div>
+        <pre tabindex="0"><code>#note { color: green; }
+.message { color: red; }
+p { color: blue; }</code></pre>
+        <p><strong>Expected result:</strong> green. The order does not matter here, because the id is stronger.</p>
+
+        <h2>Example 2: cascade layers</h2>
+        <div class="demo">
+            <button type="button" id="buy" class="button">Buy ticket</button>
+        </div>
+        <pre tabindex="0"><code>@layer reset, components, utilities;
+
+@layer components {
+    #buy.button { background-color: darkblue; }
+}
+@layer utilities {
+    .button { background-color: darkgreen; }
+}</code></pre>
+        <p><strong>Expected result:</strong> dark green. The selector <code>#buy.button</code> is stronger, but the <code>utilities</code> layer comes later. The first line decides the order of all layers.</p>
+
+        <h2>Inheritance and special values</h2>
+        <p>Some properties go down to the children, like <code>color</code> and <code>font-family</code>. Others do not, like <code>border</code> and <code>padding</code>.</p>
+        <ul>
+            <li><code>inherit</code>: take the value of the parent</li>
+            <li><code>initial</code>: the default value of the property in the CSS specification</li>
+            <li><code>unset</code>: <code>inherit</code> if it normally inherits, or else <code>initial</code></li>
+            <li><code>revert</code>: go back to the browser style</li>
+            <li><code>revert-layer</code>: go back to the previous layer</li>
+        </ul>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Adding <code>!important</code> to win. The next developer needs a stronger <code>!important</code>.</li>
+            <li>Styling with ids. They are too strong. Use classes.</li>
+            <li>Forgetting that CSS outside a layer beats everything inside layers.</li>
+            <li>With <code>!important</code>, the layer order turns around: the <strong>first</strong> layer wins.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>In the Styles panel the losing rules have a line through them. Hover over a selector to see its specificity. The <strong>Computed</strong> tab shows which rule won.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Count: <code>nav ul li.active a:hover</code>. (Answer: 0, 2, 4)</li>
+            <li>Put the three rules of Example 1 in layers so blue wins.</li>
+            <li>Import a library into its own layer: <code>@import url("library.css") layer(library);</code>. Why is it now easy to change?</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can say the order of the cascade</label></li>
+            <li><label><input type="checkbox"> I can count specificity</label></li>
+            <li><label><input type="checkbox"> I can organize CSS with <code>@layer</code></label></li>
+        </ul>
+    </main>
+</body>
+</html>

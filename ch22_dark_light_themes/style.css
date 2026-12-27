@@ -1,0 +1,37 @@
+:root {
+    color-scheme: light dark;
+
+    --background: light-dark(white, #14171c);
+    --surface: light-dark(#f3f3f3, #22272e);
+    --text: light-dark(#1b1b1b, #e8e8e8);
+    --link: light-dark(#185abc, #8ab4f8);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+a {
+    color: var(--link);
+}
+
+pre {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.card {
+    background-color: var(--surface);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}

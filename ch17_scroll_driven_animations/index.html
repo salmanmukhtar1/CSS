@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll-Driven Animations</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Scroll-Driven Animations</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>How to connect an animation to the scroll position</li>
+            <li>The difference between <code>scroll()</code> and <code>view()</code></li>
+            <li>How to add it safely, because some browsers do not have it</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A normal animation uses time: "after 1 second you are finished". A <strong>scroll-driven animation</strong> uses the scroll position: "when the user is at the end of the page you are finished". You do not need JavaScript.</p>
+
+        <h2>How it works</h2>
+        <ul>
+            <li><code>animation-timeline: scroll()</code> follows a scroll container from the start to the end.</li>
+            <li><code>animation-timeline: view()</code> follows <strong>one element</strong> while it moves through the screen.</li>
+            <li><code>animation-range</code> says which part to use, for example only while the element enters.</li>
+        </ul>
+
+        <h2>Why it matters</h2>
+        <p>Before, people listened to the <code>scroll</code> event in JavaScript, which runs on the main thread and can be slow. With CSS, <code>transform</code> and <code>opacity</code> can run on the compositor and stay smooth.</p>
+
+        <h2>Example 1: a reading progress bar</h2>
+        <p>Look at the top of this page while you scroll. There is an orange line.</p>
+        <div class="progress" aria-hidden="true"></div>
+        <pre tabindex="0"><code>.progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }</code></pre>
+
+        <h2>Example 2: cards that appear</h2>
+        <div class="demo cards">
+            <div class="card">Nairobi</div>
+            <div class="card">Cairo</div>
+            <div class="card">Tokyo</div>
+            <div class="card">London</div>
+        </div>
+        <pre tabindex="0"><code>.card {
+    animation: appear linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}</code></pre>
+        <p><strong>Expected behavior:</strong> every card fades in while it enters the screen. Scroll back up and it fades out again.</p>
+
+        <h2>Browser support</h2>
+        <p>This feature is newer. When this lesson was written, Chrome, Edge and Safari support it, and Firefox did not have it on by default. Check caniuse.com. We write it inside two questions, so everybody sees the content:</p>
+        <pre tabindex="0"><code>@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        ...
+    }
+}</code></pre>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Writing <code>animation-timeline</code> before <code>animation</code>. The short <code>animation</code> property resets the timeline, so the timeline must come <strong>after</strong>.</li>
+            <li>Hiding content with <code>opacity: 0</code> outside <code>@supports</code>. In an old browser it stays invisible.</li>
+            <li>Animating every section. The page feels slow and people get tired.</li>
+            <li>A parent with <code>overflow: hidden</code>. <code>view()</code> then follows the wrong container. Use <code>overflow: clip</code>.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Chrome has a "Scroll-driven animations" view in the Animations panel. You can drag the timeline.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Change the range to <code>entry 0% entry 100%</code>. What is different?</li>
+            <li>Make a header that becomes smaller during the first 200px: <code>animation-range: 0 200px</code>.</li>
+            <li>Remove the <code>@supports</code> rule in DevTools and explain why it was there.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I know when to use <code>scroll()</code> and <code>view()</code></label></li>
+            <li><label><input type="checkbox"> My content is visible without the feature</label></li>
+            <li><label><input type="checkbox"> I respect reduced motion</label></li>
+        </ul>
+    </main>
+</body>
+</html>

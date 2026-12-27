@@ -1,0 +1,42 @@
+/* allow transitions between pages of the same website */
+@view-transition {
+    navigation: auto;
+}
+
+.teams {
+    list-style: none;
+    padding: 0;
+}
+
+.teams li {
+    background-color: darkgreen;
+    color: white;
+    padding: 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.big-title {
+    view-transition-name: big-title;
+    width: fit-content;
+    font-size: 24px;
+    font-weight: bold;
+    color: darkgreen;
+}
+
+.moved {
+    font-size: 60px;
+    margin-left: 20%;
+}
+
+::view-transition-group(town) {
+    animation-duration: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

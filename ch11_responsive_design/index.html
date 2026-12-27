@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design and Container Queries</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Responsive Design and Container Queries</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>Mobile-first CSS and how to choose breakpoints</li>
+            <li>Fluid sizes with <code>clamp()</code></li>
+            <li>Media queries for more than width, and container queries</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p><strong>Responsive design</strong> means one page that works on every screen size. <strong>Mobile-first</strong> means you write the phone styles first, then add more for bigger screens with <code>min-width</code>.</p>
+
+        <h2>How it works</h2>
+        <ul>
+            <li>A <strong>media query</strong> asks a question about the screen or the user.</li>
+            <li>A <strong>container query</strong> asks a question about the parent box. The same card can look different in a wide area and in a narrow sidebar.</li>
+        </ul>
+
+        <h2>Why it matters</h2>
+        <p>More than half of web traffic is from phones. Phone styles are also simpler, so it is easier to add than to remove.</p>
+
+        <h2>Example 1: mobile-first</h2>
+        <div class="demo layout">
+            <div>One</div>
+            <div>Two</div>
+            <div>Three</div>
+        </div>
+        <pre tabindex="0"><code>.layout { display: grid; gap: 15px; }         /* phone: one column */
+
+@media (width &gt;= 600px) {
+    .layout { grid-template-columns: 1fr 1fr; }
+}
+@media (width &gt;= 900px) {
+    .layout { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+        <p><code>(width &gt;= 600px)</code> is the new way to write <code>(min-width: 600px)</code>.</p>
+        <p><strong>How to choose breakpoints:</strong> make the window wider slowly. When the content looks bad, add a breakpoint there. Do not choose them from a list of phone models.</p>
+
+        <h2>Example 2: fluid type</h2>
+        <div class="demo">
+            <p class="fluid">This text grows with the screen.</p>
+        </div>
+        <pre tabindex="0"><code>font-size: clamp(1.25rem, 1rem + 2vw, 2.5rem);   /* minimum, ideal, maximum */</code></pre>
+        <p>Keep a <code>rem</code> part in the middle value. With only <code>vw</code>, the text does not grow when the user zooms.</p>
+
+        <h2>Example 3: container queries</h2>
+        <p>The same HTML two times. Only the parent width is different.</p>
+        <div class="demo sizes">
+            <div class="box">
+                <div class="player"><div class="face">S</div><div><strong>Salman</strong><p>Striker, 12 goals</p></div></div>
+            </div>
+            <div class="box small">
+                <div class="player"><div class="face">S</div><div><strong>Salman</strong><p>Striker, 12 goals</p></div></div>
+            </div>
+        </div>
+        <pre tabindex="0"><code>.box { container-type: inline-size; container-name: card; }
+
+@container card (width &gt;= 300px) {
+    .player { display: flex; }
+}</code></pre>
+        <p><strong>Expected result:</strong> the card in the wide box is a row, the card in the narrow box is a column. The element with <code>container-type</code> cannot style itself with its own query. It styles what is inside.</p>
+
+        <h2>Example 4: questions about the user</h2>
+        <pre tabindex="0"><code>@media (hover: hover) { ... }                      /* has a real mouse */
+@media (pointer: coarse) { ... }                   /* finger: make targets bigger */
+@media (prefers-reduced-motion: reduce) { ... }
+@media (prefers-color-scheme: dark) { ... }
+@media (orientation: landscape) { ... }
+@media print { ... }</code></pre>
+
+        <h2>Responsive images</h2>
+        <pre tabindex="0"><code>&lt;img src="team-800.jpg"
+     srcset="team-400.jpg 400w, team-800.jpg 800w, team-1600.jpg 1600w"
+     sizes="(width &gt;= 900px) 50vw, 100vw"
+     alt="The team" width="800" height="600"&gt;</code></pre>
+        <p><code>srcset</code> says which files exist, <code>sizes</code> says how wide the image will be. The browser chooses the best file.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Forgetting <code>&lt;meta name="viewport"&gt;</code>. The phone then shows a tiny desktop page.</li>
+            <li><code>height: 100vh</code> on a phone, where the browser bar covers a part. Use <code>100dvh</code>.</li>
+            <li><code>width: 100vw</code>, which makes the page scroll sideways when there is a scrollbar. Use <code>100%</code>.</li>
+            <li>Information that only appears on hover.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Press Ctrl+Shift+M in DevTools for device mode. Then test on a real phone too. If the page scrolls sideways, run this in the console to find the wide element:</p>
+        <pre tabindex="0"><code>document.querySelectorAll("*").forEach((el) =&gt; {
+    if (el.getBoundingClientRect().right &gt; innerWidth) console.log(el);
+});</code></pre>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Make <code>HTML/ch8_semnatics</code> mobile-first in a copy. It uses <code>max-width</code> now.</li>
+            <li>Put the player card in three different parent widths.</li>
+            <li>Write a print style that hides the demo boxes.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I write phone styles first</label></li>
+            <li><label><input type="checkbox"> I choose breakpoints from the content</label></li>
+            <li><label><input type="checkbox"> I know when a container query is better than a media query</label></li>
+        </ul>
+    </main>
+</body>
+</html>

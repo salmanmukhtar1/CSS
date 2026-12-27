@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Selectors and Nesting</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Advanced Selectors and Nesting</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>Combinators, attribute selectors and <code>:nth-child()</code></li>
+            <li><code>:is()</code>, <code>:where()</code>, <code>:not()</code> and <code>:has()</code></li>
+            <li>Native CSS nesting</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A selector is a question: "which elements?". Advanced selectors let you ask better questions, so you need fewer classes and less JavaScript.</p>
+
+        <h2>How it works</h2>
+        <pre tabindex="0"><code>article p      any p inside article
+article &gt; p    only direct children
+h2 + p         the p right after an h2
+h2 ~ p         every p after an h2, same parent
+a[href^="https"]    the attribute starts with
+a[href$=".pdf"]     ends with
+a[href*="salman"]   contains
+li:nth-child(odd)   1, 3, 5...
+li:nth-child(3n)    3, 6, 9...</code></pre>
+
+        <h2>Why it matters</h2>
+        <p><code>:has()</code> can look at the children and style the <strong>parent</strong>. For twenty years people needed JavaScript for that.</p>
+
+        <h2>Example 1: attribute selectors and nth-child</h2>
+        <div class="demo">
+            <ul class="links">
+                <li><a href="https://example.com">A website</a></li>
+                <li><a href="#file.pdf">A file</a></li>
+                <li><a href="#top">Back to top</a></li>
+            </ul>
+        </div>
+
+        <h2>Example 2: :has() as a parent selector</h2>
+        <div class="demo plans">
+            <label class="plan"><input type="radio" name="plan"> Basic</label>
+            <label class="plan"><input type="radio" name="plan" checked> Pro</label>
+            <label class="plan"><input type="radio" name="plan"> Team</label>
+        </div>
+        <pre tabindex="0"><code>.plan:has(input:checked) {
+    border-color: seagreen;
+    background-color: honeydew;
+}</code></pre>
+        <p><strong>Expected behavior:</strong> the full card changes when you choose it, without JavaScript.</p>
+        <p>More questions you can ask with <code>:has()</code>:</p>
+        <pre tabindex="0"><code>form:has(:user-invalid) button      the form has an error
+article:not(:has(img))              articles without an image
+body:has(dialog[open])              a dialog is open: stop the scroll
+h2:has(+ p)                         an h2 that is followed by a p</code></pre>
+
+        <h2>Example 3: nesting</h2>
+        <div class="demo">
+            <article class="news">
+                <h3>Town wins again</h3>
+                <p>It was a good match. <a href="#top">Read more</a></p>
+            </article>
+        </div>
+        <pre tabindex="0"><code>.news {
+    border: 2px solid gray;
+
+    &amp; h3 { margin: 0; }
+    &amp;:hover { border-color: orange; }
+
+    @media (width &gt;= 600px) {
+        padding: 30px;
+    }
+}</code></pre>
+        <p><code>&amp;</code> means the parent selector. You can also put media queries inside.</p>
+
+        <h2>:is() and :where()</h2>
+        <pre tabindex="0"><code>:is(h1, h2, h3) a { ... }     short way to write three selectors
+:where(ul, ol)  { ... }       the same, but with zero specificity</code></pre>
+        <p>Use <code>:where()</code> for default styles that must be easy to change later.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Nesting five levels deep. The selector becomes strong and tied to the HTML. Stop at two or three.</li>
+            <li>Writing <code>&amp;-title</code> like in Sass. Native nesting does not join text.</li>
+            <li><code>li:nth-child(2)</code> when you mean "the second <code>.active</code>". Write <code>:nth-child(2 of .active)</code>.</li>
+            <li>One unknown selector in a normal list breaks the full rule. <code>:is()</code> and <code>:where()</code> forgive it.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Test a selector in the console: <code>document.querySelectorAll(".plan:has(input:checked)")</code>.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Give external links an arrow with <code>::after</code>.</li>
+            <li>Style a <code>label</code> differently when its input is <code>required</code>.</li>
+            <li>Write your <code>ch6_text_formattign</code> rules again with nesting.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can use the four combinators</label></li>
+            <li><label><input type="checkbox"> I can style a parent with <code>:has()</code></label></li>
+            <li><label><input type="checkbox"> I can nest without going too deep</label></li>
+        </ul>
+    </main>
+</body>
+</html>

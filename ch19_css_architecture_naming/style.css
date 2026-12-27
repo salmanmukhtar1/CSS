@@ -1,0 +1,32 @@
+/* Block */
+.match-card {
+    border: 2px solid lightgray;
+    border-radius: 10px;
+    padding: 15px;
+    background-color: white;
+}
+
+/* Two blocks after each other: the parent decides the space */
+.demo > * + * {
+    margin-top: 15px;
+}
+
+/* Elements */
+.match-card__title {
+    margin: 0;
+}
+
+.match-card__time {
+    margin: 5px 0 0;
+    color: #555555;
+}
+
+/* Modifier */
+.match-card--live {
+    border-color: crimson;
+}
+
+.match-card--live .match-card__time {
+    color: crimson;
+    font-weight: bold;
+}

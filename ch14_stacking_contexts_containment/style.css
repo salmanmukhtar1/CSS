@@ -1,0 +1,68 @@
+/* 1. the z-index trap */
+.stack {
+    position: relative;
+    height: 170px;
+    isolation: isolate; /* this example cannot mix with the rest of the page */
+}
+
+.group-a,
+.group-b {
+    position: absolute;
+    width: 200px;
+    height: 80px;
+    padding: 10px;
+}
+
+.group-a {
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    background-color: gold;
+}
+
+.child {
+    position: relative;
+    z-index: 9999;
+    background-color: tomato;
+    height: 60px;
+}
+
+.group-b {
+    top: 70px;
+    left: 70px;
+    z-index: 2;
+    background-color: lightskyblue;
+}
+
+/* 2. badge */
+.product {
+    position: relative;
+    width: 200px;
+    padding: 30px;
+    background-color: #eeeeee;
+}
+
+.badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: crimson;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* 3. sticky */
+.scroller {
+    height: 200px;
+    overflow-y: auto;
+}
+
+.letter {
+    position: sticky;
+    top: -20px; /* the demo box has 20px padding */
+    margin: 0;
+    padding: 5px;
+    background-color: royalblue;
+    color: white;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the View Transitions API</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about the View Transitions API</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>How to animate between two states of a page</li>
+            <li>How <code>view-transition-name</code> connects an old and a new element</li>
+            <li>How to animate between two different pages</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A <strong>view transition</strong> animates the change from one version of the page to the next. When you click a small photo and it grows into the big photo, that is one element moving between two states.</p>
+
+        <h2>How it works</h2>
+        <ol>
+            <li>You call <code>document.startViewTransition(update)</code>.</li>
+            <li>The browser takes a picture of the old page.</li>
+            <li>Your function changes the DOM.</li>
+            <li>The browser looks at the new page and fades from old to new.</li>
+            <li>Elements with the same <code>view-transition-name</code> move and change size.</li>
+        </ol>
+
+        <h2>Why it matters</h2>
+        <p>Phone apps move smoothly from screen to screen. Websites used to jump. This API gives the same feeling with very little code.</p>
+
+        <h2>Example 1: move items</h2>
+        <div class="demo">
+            <button type="button" id="shuffle">Turn around the order</button>
+            <ul id="teams" class="teams">
+                <li style="view-transition-name: town;">Town</li>
+                <li style="view-transition-name: city;">City</li>
+                <li style="view-transition-name: united;">United</li>
+            </ul>
+        </div>
+        <pre tabindex="0"><code>function update() {
+    teams.append(...[...teams.children].reverse());
+}
+
+if (document.startViewTransition) {
+    document.startViewTransition(update);
+} else {
+    update();
+}</code></pre>
+        <p><strong>Expected behavior:</strong> the teams slide to their new places. In a browser without the API they just jump, and the button still works.</p>
+
+        <h2>Example 2: change the animation</h2>
+        <pre tabindex="0"><code>::view-transition-old(root) { animation-duration: 200ms; }
+::view-transition-new(root) { animation-duration: 200ms; }
+::view-transition-group(town) { animation-duration: 600ms; }</code></pre>
+        <p><code>root</code> is the page itself. In this lesson "Town" moves slower than the others.</p>
+
+        <h2>Example 3: between two pages</h2>
+        <p>Open <a href="page-two.html">page two</a> and come back. Both pages have this rule in the CSS:</p>
+        <pre tabindex="0"><code>@view-transition { navigation: auto; }
+
+.big-title { view-transition-name: big-title; }</code></pre>
+        <p>Both pages must be on the same website (same origin). Open this lesson with Live Server, because files opened directly from the disk do not count as the same origin.</p>
+        <p class="big-title">Page one</p>
+
+        <h2>Browser support</h2>
+        <p>Transitions inside one page work in current versions of the major browsers. Transitions between pages are newer and were missing in Firefox when this lesson was written. Without support the page changes normally, so it is a safe progressive enhancement.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Two visible elements with the same <code>view-transition-name</code>. The transition is skipped.</li>
+            <li>Loading data inside the update function. The page is frozen while it waits. Load first, then start the transition.</li>
+            <li>Long animations. The user cannot click during the transition.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Set the Animations panel to 10% speed. During the transition you can see the <code>::view-transition</code> elements under <code>html</code> in the Elements panel.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Add a fourth team.</li>
+            <li>Add a button that removes a team with a transition.</li>
+            <li>Turn off the movement when the user prefers reduced motion. (Look at the end of <code>style.css</code>.)</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can start a view transition with a fallback</label></li>
+            <li><label><input type="checkbox"> I understand <code>view-transition-name</code></label></li>
+            <li><label><input type="checkbox"> I can connect two pages</label></li>
+        </ul>
+    </main>
+
+    <script>
+        let teams = document.querySelector("#teams");
+
+        function update() {
+            teams.append(...[...teams.children].reverse());
+        }
+
+        document.querySelector("#shuffle").addEventListener("click", () => {
+            if (document.startViewTransition) {
+                document.startViewTransition(update);
+            } else {
+                update();
+            }
+        });
+    </script>
+</body>
+</html>

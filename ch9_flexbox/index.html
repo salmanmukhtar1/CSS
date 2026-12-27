@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Flexbox</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Advanced Flexbox</h1>
+        <p>The code for this lesson is in <code>style.css</code>. Keep both files open while you read.</p>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>The main axis and the cross axis</li>
+            <li>How <code>flex-grow</code>, <code>flex-shrink</code> and <code>flex-basis</code> share the space</li>
+            <li>Patterns you will use in real projects</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>Flexbox places items in <strong>one direction</strong>: a row or a column. The parent is the flex container and its direct children are the flex items.</p>
+
+        <h2>How it works</h2>
+        <ol>
+            <li>The browser gives every item its start size, the <code>flex-basis</code>.</li>
+            <li>If there is space left, it shares it using <code>flex-grow</code>.</li>
+            <li>If there is too little space, items get smaller using <code>flex-shrink</code>.</li>
+        </ol>
+        <p><code>justify-content</code> works on the main axis (the direction). <code>align-items</code> works on the cross axis. When you change <code>flex-direction</code> to <code>column</code>, the two axes swap.</p>
+
+        <h2>Why it matters</h2>
+        <p>Navbars, button groups, cards and centered content are almost always flexbox.</p>
+
+        <h2>Example 1: grow with different numbers</h2>
+        <div class="demo row grow">
+            <div class="one">grow 1</div>
+            <div class="two">grow 2</div>
+            <div class="one">grow 1</div>
+        </div>
+        <pre tabindex="0"><code>.one { flex: 1; }   /* grow 1, shrink 1, basis 0 */
+.two { flex: 2; }</code></pre>
+        <p><strong>Expected result:</strong> the middle box gets two times more space than the others.</p>
+
+        <h2>Example 2: a navbar with an automatic margin</h2>
+        <div class="demo row navbar">
+            <strong>Logo</strong>
+            <span>Home</span>
+            <span>About</span>
+            <span class="push">Login</span>
+        </div>
+        <p><code>margin-left: auto</code> takes all the free space, so Login goes to the end.</p>
+
+        <h2>Example 3: cards that wrap without a media query</h2>
+        <div class="demo row wrap">
+            <div>Card 1</div>
+            <div>Card 2</div>
+            <div>Card 3</div>
+            <div>Card 4</div>
+        </div>
+        <pre tabindex="0"><code>.wrap { flex-wrap: wrap; }
+.wrap &gt; div { flex: 1 1 180px; }</code></pre>
+        <p>Each card wants 180px. When there is no space, it moves to the next line. Make the window smaller and watch.</p>
+
+        <h2>Example 4: long text and min-width</h2>
+        <div class="demo row media">
+            <div class="photo">Photo</div>
+            <p class="text">averyveryveryverylongfilenamethatneverstopsandneverhasaspaceinside.png</p>
+        </div>
+        <p>A flex item does not become smaller than its content, because <code>min-width</code> is <code>auto</code>. With <code>min-width: 0</code> it can shrink and show the three dots.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Using <code>justify-content</code> when you need <code>align-items</code>. First ask: which direction is my main axis?</li>
+            <li><code>width: 200px</code> that is not respected. The item shrinks. Add <code>flex-shrink: 0</code>.</li>
+            <li>Putting the flex rules on the item instead of the parent.</li>
+            <li>Using <code>order</code> to change the reading order. The keyboard still follows the HTML.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>In the Elements panel, click the small <strong>flex</strong> badge next to the container. DevTools draws the axes and the free space.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Center a box in the middle of the screen with three lines of CSS.</li>
+            <li>Build a page where the footer stays at the bottom, even with little content. Hint: <code>flex-direction: column</code> and <code>flex: 1</code>.</li>
+            <li>Change the grow numbers to 1, 3, 1 and guess the result first.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can explain the main axis and the cross axis</label></li>
+            <li><label><input type="checkbox"> I know what <code>flex: 1</code> means</label></li>
+            <li><label><input type="checkbox"> I can fix overflow with <code>min-width: 0</code></label></li>
+        </ul>
+    </main>
+</body>
+</html>

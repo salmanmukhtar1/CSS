@@ -1,0 +1,42 @@
+/* the first line decides the order: utilities is the strongest layer */
+@layer reset, components, utilities;
+
+@layer reset {
+    button {
+        border: none;
+        font: inherit;
+    }
+}
+
+@layer components {
+    #buy.button {
+        background-color: darkblue;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+    }
+}
+
+@layer utilities {
+    .button {
+        background-color: darkgreen; /* wins, because the layer is later */
+    }
+}
+
+/* 1. specificity */
+#note {
+    color: green;
+}
+
+.message {
+    color: red;
+}
+
+p {
+    color: blue;
+}
+
+/* every other paragraph of the page */
+main > p {
+    color: inherit;
+}

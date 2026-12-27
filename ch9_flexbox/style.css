@@ -1,0 +1,55 @@
+/* shared styles for the examples */
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.row > div {
+    background-color: royalblue;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* 1. grow */
+.one {
+    flex: 1;
+}
+
+.two {
+    flex: 2;
+}
+
+/* 2. navbar */
+.navbar {
+    align-items: center;
+}
+
+.push {
+    margin-left: auto;
+}
+
+/* 3. cards that wrap */
+.wrap {
+    flex-wrap: wrap;
+}
+
+.wrap > div {
+    flex: 1 1 180px;
+}
+
+/* 4. long text */
+.media {
+    align-items: center;
+}
+
+.photo {
+    flex-shrink: 0; /* never become smaller */
+}
+
+.text {
+    min-width: 0; /* allowed to become smaller than its content */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

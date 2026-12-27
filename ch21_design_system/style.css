@@ -1,0 +1,98 @@
+:root {
+    /* type scale: 1rem x 1.25 */
+    --text-sm: 0.8rem;
+    --text-md: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.953rem;
+
+    /* spacing scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 48px;
+
+    /* semantic colors, always with a text color */
+    --color-action: #185abc;
+    --color-on-action: white;
+    --color-danger: #b3261e;
+    --color-on-danger: white;
+    --color-success: #1b6e33;
+    --color-on-success: white;
+    --color-neutral: #e6e6e6;
+    --color-on-neutral: #222222;
+
+    --radius: 8px;
+}
+
+.text-sm { font-size: var(--text-sm); }
+.text-md { font-size: var(--text-md); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); line-height: 1.2; }
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.swatch {
+    padding: var(--space-4);
+    border-radius: var(--radius);
+}
+
+.action { background-color: var(--color-action); color: var(--color-on-action); }
+.danger { background-color: var(--color-danger); color: var(--color-on-danger); }
+.success { background-color: var(--color-success); color: var(--color-on-success); }
+.neutral { background-color: var(--color-neutral); color: var(--color-on-neutral); }
+
+.spaces div {
+    height: var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: var(--color-action);
+}
+
+/* component: button */
+.button {
+    --bg: var(--color-action);
+    --fg: var(--color-on-action);
+
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-4);
+    margin: var(--space-1);
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: color-mix(in oklab, var(--bg), black 15%);
+}
+
+.button:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 2px;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button--secondary {
+    --bg: white;
+    --fg: var(--color-action);
+    border-color: var(--color-action);
+}
+
+.button--danger {
+    --bg: var(--color-danger);
+    --fg: var(--color-on-danger);
+}
+
+.button--small {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+}

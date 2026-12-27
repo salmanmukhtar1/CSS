@@ -1,0 +1,54 @@
+/* 1. attribute selectors and nth-child */
+.links a[href^="https"] {
+    font-weight: bold;
+}
+
+.links a[href$=".pdf"]::before {
+    content: "📄 ";
+}
+
+.links li:nth-child(odd) {
+    background-color: #f1f1f1;
+}
+
+/* 2. :has() */
+.plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.plan {
+    border: 3px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.plan:has(input:checked) {
+    border-color: seagreen;
+    background-color: honeydew;
+}
+
+.plan:has(input:focus-visible) {
+    outline: 3px solid orange;
+}
+
+/* 3. nesting */
+.news {
+    border: 2px solid gray;
+    border-radius: 10px;
+    padding: 15px;
+
+    & h3 {
+        margin: 0;
+    }
+
+    &:hover {
+        border-color: orange;
+    }
+
+    @media (width >= 600px) {
+        padding: 30px;
+    }
+}

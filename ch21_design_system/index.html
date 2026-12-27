@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Systems</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Design Systems</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>What a design system contains</li>
+            <li>How to build scales for type, color and spacing</li>
+            <li>How to write component variants and documentation</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A <strong>design system</strong> is a shared set of decisions and parts: tokens, components and rules for using them. A component library is only one piece of it. This page is a very small design system, and it documents itself.</p>
+
+        <h2>How it works</h2>
+        <pre tabindex="0"><code>Tokens  -&gt;  Components  -&gt;  Patterns  -&gt;  Pages
+colors      button           login form     login page
+spacing     input            search bar
+type        card             empty state</code></pre>
+        <p>Each level uses only the level before it.</p>
+
+        <h2>Why it matters</h2>
+        <p>Without a system, a big product has 14 blues and 9 button styles. With a system, a new page is fast to build and looks like the others.</p>
+
+        <h2>1. Typography</h2>
+        <p>Choose a base size and multiply it. This scale uses 1.25.</p>
+        <div class="demo">
+            <p class="text-xl">Extra large - page title</p>
+            <p class="text-lg">Large - section title</p>
+            <p class="text-md">Medium - body text</p>
+            <p class="text-sm">Small - help text</p>
+        </div>
+        <ul>
+            <li>Use <code>rem</code>, so the text follows the user's browser setting.</li>
+            <li>Body text: at least 16px, line height about 1.5, lines of 45 to 75 letters (<code>max-width: 65ch</code>).</li>
+            <li>Bigger titles need a smaller line height, about 1.1 to 1.2.</li>
+        </ul>
+
+        <h2>2. Color and contrast</h2>
+        <div class="demo swatches">
+            <div class="swatch action">action</div>
+            <div class="swatch danger">danger</div>
+            <div class="swatch success">success</div>
+            <div class="swatch neutral">neutral</div>
+        </div>
+        <p>Give every background color a matching text color with a contrast of 4.5:1 or more: <code>--color-action</code> and <code>--color-on-action</code>. Then nobody has to guess. <code>oklch()</code> is good for scales, because the same lightness number looks equally light in every color.</p>
+
+        <h2>3. Spacing</h2>
+        <div class="demo spaces" aria-hidden="true">
+            <div style="width: var(--space-1);"></div>
+            <div style="width: var(--space-2);"></div>
+            <div style="width: var(--space-3);"></div>
+            <div style="width: var(--space-4);"></div>
+            <div style="width: var(--space-5);"></div>
+        </div>
+        <p>Use a small scale: 4, 8, 16, 24, 48. Things that belong together have a small space, different groups have a big space.</p>
+
+        <h2>4. Component: button</h2>
+        <div class="demo">
+            <button type="button" class="button">Primary</button>
+            <button type="button" class="button button--secondary">Secondary</button>
+            <button type="button" class="button button--danger">Danger</button>
+            <button type="button" class="button button--small">Small</button>
+            <button type="button" class="button" disabled>Disabled</button>
+        </div>
+        <pre tabindex="0"><code>.button {
+    --bg: var(--color-action);
+    --fg: var(--color-on-action);
+    background-color: var(--bg);
+    color: var(--fg);
+}
+.button--danger { --bg: var(--color-danger); }</code></pre>
+        <p>A variant changes the variables, so hover, focus and disabled are written only once.</p>
+
+        <h2>5. Documentation</h2>
+        <p>For every component, write:</p>
+        <ol>
+            <li><strong>What</strong> it is, with a live example</li>
+            <li><strong>When</strong> to use it, and when not</li>
+            <li><strong>Variants</strong> and states</li>
+            <li><strong>Accessibility</strong>: keyboard, labels, contrast</li>
+            <li><strong>Code</strong> to copy</li>
+        </ol>
+        <p>Example for the button: *Use one primary button per screen. Use danger only for actions that delete something. Use a link, not a button, to go to another page.* Teams often use Storybook for this.</p>
+
+        <h2>Themes</h2>
+        <p>Dark mode is a new set of semantic tokens, nothing more. We build it in the next chapter.</p>
+        <p><strong>Expected result:</strong> all buttons share one class, and only the color or the size changes. Change one token in <code>:root</code> in DevTools, and every part that uses it changes too.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Starting with 40 components. Start with tokens, button, input and card.</li>
+            <li>A component with 15 options. Two simple components are better.</li>
+            <li>Changing a component without telling people. Write a changelog and use version numbers.</li>
+        </ul>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Add an <code>input</code> component with a normal, focus, error and disabled state.</li>
+            <li>Add a <code>success</code> button.</li>
+            <li>Write the documentation for your input with the five points above.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can explain tokens, components and patterns</label></li>
+            <li><label><input type="checkbox"> I can build a type scale and a spacing scale</label></li>
+            <li><label><input type="checkbox"> I can create variants without copying code</label></li>
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Grid</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Advanced CSS Grid</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>Rows, columns, <code>fr</code>, <code>minmax()</code> and <code>repeat()</code></li>
+            <li>Named areas for a full page layout</li>
+            <li><code>auto-fit</code>, <code>auto-fill</code>, <code>subgrid</code> and dense packing</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>Grid places items in <strong>two directions</strong>: rows and columns at the same time. Flexbox asks "how do these items share a line?". Grid asks "what is the plan of this area?".</p>
+
+        <h2>How it works</h2>
+        <ul>
+            <li><code>grid-template-columns</code> creates the columns (the explicit grid).</li>
+            <li>When you have more items than places, the browser adds rows by itself (the implicit grid). <code>grid-auto-rows</code> controls their height.</li>
+            <li><code>1fr</code> is one part of the space that is left.</li>
+            <li>Lines have numbers. <code>grid-column: 1 / 3</code> means "from line 1 to line 3", so two columns.</li>
+        </ul>
+
+        <h2>Why it matters</h2>
+        <p>Before Grid, people built page layouts with floats and tables. With Grid the layout is written in one place and it is easy to change for a phone.</p>
+
+        <h2>Example 1: a page layout with named areas</h2>
+        <div class="demo page">
+            <div class="top">Header</div>
+            <div class="menu">Menu</div>
+            <div class="content">Content</div>
+            <div class="bottom">Footer</div>
+        </div>
+        <pre tabindex="0"><code>.page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+        "top    top"
+        "menu   content"
+        "bottom bottom";
+}
+.top { grid-area: top; }</code></pre>
+        <p><strong>Expected result:</strong> on a small screen the areas are written again in one column. The HTML does not change.</p>
+
+        <h2>Example 2: a responsive gallery without media queries</h2>
+        <div class="demo gallery">
+            <div>1</div><div class="wide">2 (wide)</div><div>3</div><div>4</div><div>5</div><div>6</div>
+        </div>
+        <pre tabindex="0"><code>grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));</code></pre>
+        <p>Read it from the inside: every column is at least 120px and at most one equal part. Put as many as fit.</p>
+        <ul>
+            <li><code>auto-fit</code> closes empty columns, so the items become bigger.</li>
+            <li><code>auto-fill</code> keeps the empty columns.</li>
+        </ul>
+
+        <h2>Example 3: subgrid</h2>
+        <p>The titles and prices of these cards stay on the same lines, even when one title is long.</p>
+        <div class="demo cards">
+            <article>
+                <h3>Tea</h3>
+                <p>Hot and sweet.</p>
+                <strong>$2</strong>
+            </article>
+            <article>
+                <h3>Coffee with milk, sugar and cinnamon</h3>
+                <p>Strong.</p>
+                <strong>$3</strong>
+            </article>
+        </div>
+        <pre tabindex="0"><code>article {
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+}</code></pre>
+        <p>The card uses the row lines of its parent instead of making its own.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>A column of <code>1fr</code> that is too wide because of a long word or an image. <code>1fr</code> means <code>minmax(auto, 1fr)</code>. Write <code>minmax(0, 1fr)</code>.</li>
+            <li>Using percentages with <code>gap</code>. Four columns of 25% plus gaps are more than 100%. Use <code>fr</code>.</li>
+            <li>An area name that does not make a rectangle. The browser ignores the full rule.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Click the <strong>grid</strong> badge in DevTools and turn on "Show line numbers" and "Show area names".</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Add an "Ads" column on the right side of Example 1, only for wide screens.</li>
+            <li>Change <code>auto-fit</code> to <code>auto-fill</code> in a very wide window. What is different?</li>
+            <li>Build a chess board of 8 x 8 with Grid.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can choose between Flexbox and Grid</label></li>
+            <li><label><input type="checkbox"> I can build a page with named areas</label></li>
+            <li><label><input type="checkbox"> I can explain <code>repeat(auto-fit, minmax())</code></label></li>
+        </ul>
+    </main>
+</body>
+</html>

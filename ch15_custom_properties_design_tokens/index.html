@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Properties and Design Tokens</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Custom Properties and Design Tokens</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>How CSS variables work and how they inherit</li>
+            <li>How to change them with JavaScript</li>
+            <li>How to organize design tokens in levels</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>A <strong>custom property</strong> is a value with a name, like <code>--brand: blue</code>. A <strong>design token</strong> is a design decision with a name: a color, a space, a font size. In CSS we save tokens as custom properties.</p>
+
+        <h2>How it works</h2>
+        <ul>
+            <li>You write it with two dashes and read it with <code>var(--brand)</code>.</li>
+            <li>It follows the cascade and it <strong>inherits</strong>. Change it on a parent, and all children change.</li>
+            <li>It is alive in the browser. A Sass variable disappears when the file is built.</li>
+            <li><code>var(--brand, blue)</code> has a fallback for when the variable does not exist.</li>
+        </ul>
+
+        <h2>Why it matters</h2>
+        <p>The boss wants a new blue. With tokens you change one line. Without tokens you search in 40 files and miss three.</p>
+
+        <h2>Example 1: change a variable for one part</h2>
+        <div class="demo">
+            <div class="card">Normal card</div>
+            <div class="card danger">Danger card</div>
+        </div>
+        <pre tabindex="0"><code>.card { --accent: royalblue; border-left: 8px solid var(--accent); }
+.danger { --accent: crimson; }</code></pre>
+        <p>The danger card changes one variable, not every property.</p>
+
+        <h2>Example 2: change it with JavaScript</h2>
+        <div class="demo">
+            <label for="size">Corner size</label>
+            <input type="range" id="size" min="0" max="60" value="10">
+            <div class="shape"></div>
+        </div>
+        <pre tabindex="0"><code>shape.style.setProperty("--corner", size.value + "px");
+getComputedStyle(shape).getPropertyValue("--corner");</code></pre>
+
+        <h2>Example 3: three levels of tokens</h2>
+        <pre tabindex="0"><code>:root {
+    /* 1. primitive: what we have */
+    --blue-600: #185abc;
+    --space-2: 8px;
+
+    /* 2. semantic: what it means */
+    --color-action: var(--blue-600);
+
+    /* 3. component: where it is used */
+    --button-background: var(--color-action);
+}</code></pre>
+        <p>Components use level 2 and 3, never level 1. In dark mode only level 2 changes.</p>
+        <div class="demo">
+            <button type="button" class="button">Uses the tokens</button>
+        </div>
+
+        <h2>Example 4: a typed variable with @property</h2>
+        <div class="demo">
+            <div class="glow" tabindex="0">Hover over me</div>
+        </div>
+        <pre tabindex="0"><code>@property --angle {
+    syntax: "&lt;angle&gt;";
+    inherits: false;
+    initial-value: 0deg;
+}</code></pre>
+        <p>Normally the browser sees a variable as plain text and cannot animate it. With <code>@property</code> it knows the type, so the gradient can turn slowly.</p>
+        <p><strong>Expected result:</strong> the danger card has another color, but the same rules. The slider changes the round corners at once. In example 4 the gradient turns slowly.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Naming by look: <code>--blue</code> for the action color. When it becomes green the name is a lie. Use <code>--color-action</code>.</li>
+            <li><code>calc(var(--space) * 2)</code> when <code>--space</code> is <code>8</code> without a unit. The result has no unit.</li>
+            <li>Using a variable inside a media query: <code>@media (min-width: var(--md))</code> does not work.</li>
+            <li>A wrong value does not fall back to the rule above. The property becomes <code>unset</code>.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Hover over <code>var(--name)</code> in the Styles panel to see the final value.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Create a <code>success</code> card in green.</li>
+            <li>Take <code>CSS/ch5_margin_padding/style.css</code> and write its values as tokens in a copy.</li>
+            <li>Find five tokens on a website you like, in the <code>:root</code> rule.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can create, use and override a variable</label></li>
+            <li><label><input type="checkbox"> I can explain the three token levels</label></li>
+            <li><label><input type="checkbox"> I know what <code>@property</code> adds</label></li>
+        </ul>
+    </main>
+
+    <script>
+        let size = document.querySelector("#size");
+        let shape = document.querySelector(".shape");
+        size.addEventListener("input", () => {
+            shape.style.setProperty("--corner", size.value + "px");
+        });
+    </script>
+</body>
+</html>

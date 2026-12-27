@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Architecture and Naming</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about CSS Architecture and Naming</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li>Why CSS becomes messy in big projects</li>
+            <li>BEM naming, utility classes and CSS Modules</li>
+            <li>How to split CSS into folders and layers</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p><strong>CSS architecture</strong> is a set of rules for a team: where styles go, how classes are named, and who is allowed to change what.</p>
+
+        <h2>How it works</h2>
+        <p>CSS is global. A rule for <code>.title</code> in one file changes every <code>.title</code> on the website. Architecture gives us three things:</p>
+        <ol>
+            <li><strong>Names</strong> that do not collide</li>
+            <li><strong>Low specificity</strong>, so every rule is easy to change</li>
+            <li><strong>A place</strong> for every style</li>
+        </ol>
+
+        <h2>Why it matters</h2>
+        <p>In a small page anything works. After one year and four developers, nobody dares to delete a rule, because nobody knows who uses it.</p>
+
+        <h2>Example: BEM</h2>
+        <p>BEM means <strong>Block, Element, Modifier</strong>.</p>
+        <div class="demo">
+            <article class="match-card match-card--live">
+                <h3 class="match-card__title">Town - City</h3>
+                <p class="match-card__time">67'</p>
+            </article>
+            <article class="match-card">
+                <h3 class="match-card__title">United - Rovers</h3>
+                <p class="match-card__time">Sunday 16:00</p>
+            </article>
+        </div>
+        <pre tabindex="0"><code>.match-card { }               /* block: a component */
+.match-card__title { }        /* element: a part of it */
+.match-card--live { }         /* modifier: another version */</code></pre>
+        <p>Every selector is one class, so the specificity is always 0, 1, 0. You can also see from the name where it belongs.</p>
+
+        <h2>Other ways</h2>
+        <table border="1">
+            <caption>Common approaches</caption>
+            <tr><th scope="col">Approach</th><th scope="col">Good</th><th scope="col">Be careful</th></tr>
+            <tr><td>BEM</td><td>Works everywhere, no tools</td><td>Long names</td></tr>
+            <tr><td>Utility classes (Tailwind)</td><td>No names, small CSS</td><td>Long class lists, needs components</td></tr>
+            <tr><td>CSS Modules</td><td>Names are unique automatically</td><td>Needs a build tool</td></tr>
+            <tr><td>@scope</td><td>Native limits for a selector</td><td>Newer, check support</td></tr>
+        </table>
+
+        <h2>A folder structure that grows</h2>
+        <pre tabindex="0"><code>styles/
+    main.css          only @layer and @import lines
+    tokens.css        variables
+    reset.css         box-sizing, margins
+    base.css          h1, a, body
+    components/
+        button.css
+        match-card.css
+    utilities.css     .visually-hidden, .text-center</code></pre>
+        <pre tabindex="0"><code>@layer reset, base, components, utilities;
+@import url("reset.css") layer(reset);
+@import url("components/button.css") layer(components);</code></pre>
+        <p>In production a build tool joins the files, because many <code>@import</code> lines are slow in the browser.</p>
+
+        <h2>Rules for a team</h2>
+        <ol>
+            <li>A component does not know where it lives. It has no outside margin. The parent decides the space.</li>
+            <li>Do not style with ids or with <code>div &gt; ul &gt; li</code>.</li>
+            <li>Variants are modifiers, not copies.</li>
+            <li>Delete CSS in the same change that deletes the HTML.</li>
+        </ol>
+        <p><strong>Expected result:</strong> the live match has a red border and red bold time. The other card uses the same block without the modifier, so it is gray.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li><code>.match-card__body__title__text</code>. BEM has only one element level.</li>
+            <li>Names for the look: <code>.red-text</code>, <code>.left-box</code>. They become wrong after a redesign.</li>
+            <li>A file <code>new-styles-final.css</code> for quick fixes.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Use the <strong>Coverage</strong> panel in DevTools to see how much CSS is not used on this page. Remember that another page may still need it.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Write BEM names for a login form: title, input, error, button, and a loading version.</li>
+            <li>Take <code>ch12_events/onchange/style.css</code> from the JavaScript repository and rename its selectors in a copy.</li>
+            <li>Write five CSS rules for your own team.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can name classes with BEM</label></li>
+            <li><label><input type="checkbox"> I can compare BEM, utilities and CSS Modules</label></li>
+            <li><label><input type="checkbox"> I can organize a CSS folder with layers</label></li>
+        </ul>
+    </main>
+</body>
+</html>

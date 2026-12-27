@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positioning, Stacking Contexts and Containment</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        pre { background: #f1f1f1; color: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        .demo { border: 2px solid #3079ed; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .checklist { list-style: none; padding: 0; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Let's learn about Positioning, Stacking Contexts and Containment</h1>
+
+        <h2>What you will learn</h2>
+        <ul>
+            <li><code>absolute</code>, <code>sticky</code> and the containing block</li>
+            <li>Why <code>z-index: 9999</code> sometimes does nothing</li>
+            <li>How <code>contain</code> and <code>content-visibility</code> make a page faster</li>
+        </ul>
+
+        <h2>What is it?</h2>
+        <p>In <code>ch8_css_layouts</code> we used <code>z-index</code>. A <strong>stacking context</strong> is a group of layers. Elements inside a group are compared only with each other. The group then moves as one piece.</p>
+
+        <h2>How it works</h2>
+        <p>Think of folders on a table. Paper number 9999 in the lower folder is still under the upper folder. These things create a new folder:</p>
+        <ul>
+            <li><code>position</code> with a <code>z-index</code> that is not <code>auto</code></li>
+            <li><code>position: fixed</code> or <code>sticky</code></li>
+            <li><code>opacity</code> less than 1, <code>transform</code>, <code>filter</code>, <code>will-change</code></li>
+            <li>a flex or grid child with a <code>z-index</code></li>
+            <li><code>isolation: isolate</code>, which does only this job</li>
+        </ul>
+
+        <h2>Why it matters</h2>
+        <p>Menus that open behind other content and modals under the header are the most common layout bugs in real projects.</p>
+
+        <h2>Example 1: the z-index trap</h2>
+        <div class="demo stack">
+            <div class="group-a">
+                Group A, z-index 1
+                <div class="child">Child with z-index 9999</div>
+            </div>
+            <div class="group-b">Group B, z-index 2</div>
+        </div>
+        <p><strong>Expected result:</strong> group B covers the child. The 9999 only counts inside group A.</p>
+
+        <h2>Example 2: absolute needs a parent</h2>
+        <div class="demo">
+            <div class="product">
+                Football shoes
+                <span class="badge">New</span>
+            </div>
+        </div>
+        <p><code>position: absolute</code> looks for the closest parent with a <code>position</code>. That parent is the <strong>containing block</strong>. That is why we write <code>position: relative</code> on the product.</p>
+
+        <h2>Example 3: sticky</h2>
+        <div class="demo scroller" tabindex="0" role="region" aria-label="Countries">
+            <h3 class="letter">E</h3>
+            <p>Egypt</p><p>Ethiopia</p><p>Eritrea</p>
+            <h3 class="letter">K</h3>
+            <p>Kenya</p><p>Kuwait</p><p>Kazakhstan</p>
+            <h3 class="letter">S</h3>
+            <p>Somalia</p><p>Sweden</p><p>Spain</p>
+        </div>
+        <p><code>sticky</code> is <code>relative</code> until it reaches the <code>top</code> value, then it stays there until its parent ends.</p>
+
+        <h2>Example 4: containment</h2>
+        <p><strong>Containment</strong> is a promise to the browser: "nothing inside this box changes the outside". The browser can then skip work.</p>
+        <pre tabindex="0"><code>.widget { contain: content; }          /* layout, paint and style */
+
+.long-section {
+    content-visibility: auto;          /* do not render it until it is near the screen */
+    contain-intrinsic-size: auto 500px; /* a guess for the height, so the scrollbar is stable */
+}</code></pre>
+        <p>Use <code>content-visibility</code> for long pages, like a list of 200 comments. Container queries also use containment.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+            <li>Fighting with bigger numbers: 99, 999, 9999. Find the parent that makes the stacking context.</li>
+            <li><code>sticky</code> that does not stick. Check two things: does it have a <code>top</code>? Does a parent have <code>overflow: hidden</code>?</li>
+            <li><code>position: fixed</code> inside an element with a <code>transform</code>. It is no longer fixed to the screen.</li>
+            <li>For modals and popups, use <code>dialog</code> or <code>popover</code>. They go to the <strong>top layer</strong> and need no <code>z-index</code>.</li>
+        </ul>
+
+        <h2>Debugging</h2>
+        <p>Remove the <code>z-index</code> values from the parents one by one in DevTools. When the problem disappears, you have found the group.</p>
+
+        <h2>Exercises</h2>
+        <ol>
+            <li>Fix Example 1 so the child is on top, without changing the number 9999.</li>
+            <li>Write a small scale of variables: <code>--z-dropdown: 10; --z-header: 20; --z-toast: 30;</code>.</li>
+            <li>Add <code>overflow: hidden</code> to a parent of a sticky element and see what happens.</li>
+        </ol>
+
+        <h2>Checklist</h2>
+        <ul class="checklist">
+            <li><label><input type="checkbox"> I can explain a stacking context with my own words</label></li>
+            <li><label><input type="checkbox"> I know which element is the containing block</label></li>
+            <li><label><input type="checkbox"> I know what <code>content-visibility: auto</code> does</label></li>
+        </ul>
+    </main>
+</body>
+</html>
